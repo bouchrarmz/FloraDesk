@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FloraDesk </title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="bg-[#F7F9F5] text-[#234438]">
+
+    <!-- HEADER -->
+    <header class="bg-white border-b border-[#E5EAE2] px-6 md:px-10 py-4">
+
+        <nav class="flex items-center justify-between">
+
+            <!-- LOGO -->
+            <div class="flex items-center gap-3">
+
+                <div class="bg-[#2E624B] w-12 h-12 rounded-xl flex items-center justify-center">
+                    <i data-lucide="leaf" class="w-7 h-7 text-white"></i>
+                </div>
+
+                <h1 class="text-2xl font-bold text-[#234438]">
+                    FloraDesk
+                </h1>
+
+            </div>
+            <ul class="hidden md:flex items-center gap-8">
+
+                <li>
+                    <a href="index.html" class="bg-[#E9F0E4] text-[#2E624B] px-5 py-3 rounded-xl font-semibold">
+                        Dashboard
+                    </a>
+                </li>
+
+                <li>
+                    <a href="inventaire.html" class="text-[#617166] hover:text-[#2E624B] transition">
+                        Inventaire
+                    </a>
+                </li>
+
+                <li>
+                    <a href="meteo.html" class="text-[#617166] hover:text-[#2E624B] transition">
+                        Météo
+                    </a>
+                </li>
+
+            </ul>
+        </nav>
+
+    </header>
+
+
+    <!-- MAIN -->
+    <main class="min-h-screen px-6 md:px-10 py-10">
+
+        <!-- BIENVENUE -->
+        <section class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-10">
+
+            <div>
+
+                <h2 class="text-3xl md:text-4xl font-bold">
+                    Bonjour, bienvenue sur FloraDesk
+                    <i data-lucide="sprout" class="inline w-8 h-8 text-[#65A34D]">
+                    </i>
+                </h2>
+
+                <p class="text-[#65766B] mt-3 text-lg">
+                    Gérez votre pépinière et suivez votre inventaire en temps réel.
+                </p>
+
+            </div>
+
+            <!-- BOUTON AJOUTER -->
+            <button
+                class="bg-[#2E624B] hover:bg-[#234E3B] text-white px-6 py-4 rounded-xl flex items-center gap-3 transition">
+
+                <i data-lucide="plus" class="w-5 h-5"></i>
+
+                <span>Ajouter une plante</span>
+
+            </button>
+
+        </section>
+        <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6 mb-9">
+
+            <div class="bg-white border border-[#E0E7DD] rounded-2xl p-7">
+
+                <div class="flex justify-between items-center">
+
+                    <p class="text-[#617166] font-medium">
+                        Total références ehret éé
+                    </p>
+                    <i data-lucide="leaf" class="w-6 h-6 text-[#2E624B]">
+                    </i>
+
+                </div>
+
+                <h3 class="text-4xl font-bold mt-5">
+                    48
+                </h3>
+
+                <p class="text-[#68786D] mt-5 text-sm">
+                    Toutes catégories confondues
+                </p>
+
+            </div>
+
+
+            <!-- QUANTITE STOCK -->
+            <div class="bg-white border border-[#E0E7DD] rounded-2xl p-7">
+
+                <div class="flex justify-between items-center">
+
+                    <p class="text-[#617166] font-medium">
+                        Quantité totale en stock
+                    </p>
+
+                    <i data-lucide="box" class="w-6 h-6 text-[#2E624B]">
+                    </i>
+
+                </div>
+
+                <h3 class="text-4xl font-bold mt-5">
+                    1 284
+                </h3>
+
+                <p class="text-[#68786D] mt-5 text-sm">
+                    Plantes disponibles
+                </p>
+
+            </div>
+
+
+            <!-- VALEUR STOCK -->
+            <div class="bg-white border border-[#E0E7DD] rounded-2xl p-7">
+
+                <div class="flex justify-between items-center">
+
+                    <p class="text-[#617166] font-medium">
+                        Valeur totale du stock
+                    </p>
+
+                    <i data-lucide="database" class="w-6 h-6 text-[#2E624B]">
+                    </i>
+
+                </div>
+
+                <h3 class="text-4xl font-bold mt-5">
+                    24 850 DH
+                </h3>
+
+                <p class="text-[#68786D] mt-5 text-sm">
+                    Valeur de votre inventaire
+                </p>
+
+
+        </section>
+
+
+        <!-- METEO -->
+        <section class="bg-[#EAF0E2] rounded-3xl p-6 md:p-9">
+
+
+            <!-- INFORMATIONS METEO -->
+            <div class="flex flex-col xl:flex-row justify-between items-center gap-8">
+
+
+                <!-- TEMPERATURE -->
+                <div class="flex items-center gap-5">
+
+                    <i data-lucide="sun" class="w-14 h-14 text-[#C49A22]">
+                    </i>
+
+                    <div>
+
+                        <p class="font-semibold mb-2 flex items-center gap-2">
+
+                            <i data-lucide="map-pin" class="w-4 h-4 text-[#2E624B]">
+                            </i>
+
+                            Safi, Maroc
+
+                        </p>
+
+                        <div class="flex items-center gap-4 flex-wrap">
+
+                            <h3 class="text-5xl font-bold">
+                                24°C
+                            </h3>
+
+                            <p class="text-[#617166]">
+                                Ensoleillé
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- VENT -->
+                <div class="flex items-center gap-4">
+
+                    <i data-lucide="wind" class="w-8 h-8 text-[#2E624B]">
+                    </i>
+
+                    <div>
+
+                        <p class="text-[#617166]">
+                            Vent
+                        </p>
+
+                        <p class="text-xl font-semibold">
+                            18 km/h
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PRECIPITATIONS -->
+                <div class="flex items-center gap-4">
+
+                    <i data-lucide="droplets" class="w-8 h-8 text-[#2E624B]">
+                    </i>
+
+                    <div>
+
+                        <p class="text-[#617166]">
+                            Précipitations
+                        </p>
+
+                        <p class="text-xl font-semibold">
+                            0 mm
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- RECHERCHE VILLE -->
+                <div class="flex flex-col sm:flex-row gap-3 w-full xl:w-auto">
+
+                    <div class="bg-white rounded-xl px-4 py-4 flex items-center gap-3 w-full xl:w-80">
+
+                        <i data-lucide="search" class="w-5 h-5 text-gray-500">
+                        </i>
+
+                        <input type="text" placeholder="Safi, Maroc"
+                            class="outline-none w-full bg-transparent text-[#617166]">
+
+                    </div>
+
+                    <!-- ACTUALISER -->
+                    <button
+                        class="bg-white border border-[#DFE6DA] rounded-xl px-5 py-4 text-[#2E624B] font-semibold hover:bg-[#F5F8F2] transition flex items-center justify-center gap-2">
+
+                        <i data-lucide="refresh-cw" class="w-5 h-5">
+                        </i>
+
+                        Actualiser
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- CONSEIL METEO -->
+            <div class="bg-[#F7F9F2] rounded-xl px-5 py-4 mt-8 flex items-center gap-3">
+
+                <i data-lucide="leaf" class="w-5 h-5 text-[#2E624B]">
+                </i>
+
+                <p class="text-[#2E624B] font-medium">
+                    Forte chaleur : surveiller l'hydratation des plantes.
+                </p>
+
+            </div>
+        </section>
+
+    </main>
+    <section>
+        <form id='modal'>
+            <h1>
+                Ajoute Plantes
+            </h1>
+            <div class="felx">
+                <label for="planteName"></label>
+                <input type="text" id="planteName ">
+                <label for="scientificName"></label> scientific Name
+                <input type="text" id="scientificName">
+                <select name="" id="">
+                    <option value="">
+                        option 1
+                    </option>
+                    <option value="">
+                        Arbre fruitier
+                    </option>
+                </select>
+            </div>
+        </form>
+    </section>
+
+    <script>
+        lucide.createIcons();
+    </script>
+
+</body>
+
+</html>
