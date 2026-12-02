@@ -264,7 +264,7 @@
     
 <section>
 
-        <!-- Title -->
+        
         <div class="flex justify-between items-center mb-8">
 
             <div>
@@ -282,21 +282,18 @@
         </div>
 
 
-        <!-- Search and Filters -->
+        
         <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
 
-            <!-- Search -->
+            
             <div class="flex items-center gap-3 bg-white border border-[#DDE5DA] rounded-xl px-4 py-3">
                 <i data-lucide="search" class="text-gray-500"></i>
-
                 <input
                     type="text"
                     placeholder="Rechercher par nom..."
                     class="w-full outline-none"
                 >
             </div>
-
-            <!-- Category -->
             <select class="bg-white border border-[#DDE5DA] rounded-xl px-4 py-3 outline-none">
                 <option>Toutes les catégories</option>
                 <option>Plante d'intérieur</option>
@@ -305,7 +302,6 @@
                 <option>Succulente</option>
             </select>
 
-            <!-- Sort -->
             <select class="bg-white border border-[#DDE5DA] rounded-xl px-4 py-3 outline-none">
                 <option>Nom A-Z</option>
                 <option>Nom Z-A</option>
@@ -430,7 +426,7 @@
                     <input
                         type="number"
                         id="price"
-                        required
+                         step="0.01"
                         class="w-full border border-gray-200 rounded-xl p-3 outline-none focus:border-[#2F654B]"
                     >
                 </div>
@@ -461,6 +457,7 @@
 
                 <button
                     type="submit"
+                    id="Enregistrer"
                     class="bg-[#2F654B] text-white px-5 py-3 rounded-xl hover:bg-[#244E3B] Enregistrer"
                 >
                     Enregistrer

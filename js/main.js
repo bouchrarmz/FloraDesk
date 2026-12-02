@@ -1,5 +1,6 @@
 import {getData} from "./api.js";
 import {getMeteo,rechercheville} from "./meteo.js";
+import { setplante, getplante } from "./localStoreg.js";
 const fermerModal=document.querySelector('#fermerModal')
 const modal=document.querySelector('#modal')
 const btnsovrir=document.querySelectorAll('.ovrirmodal')
@@ -47,11 +48,13 @@ console.log(totalstock)
 // totalRef.textContent=totalReferences
  const data = await getData();
  let plants=[];
+ 
  plants.push(...data.plants);
  console.log(plants)
-
+setplante("plants",plants)
 async function aficherdata() {
 // totalprices
+// let plants=getplante("plantes");
  const sum =plants.reduce((accumulator,plant) => accumulator + plant.price , 0);
 totalprices.textContent=sum+"DH"
 // totalquantity
@@ -102,10 +105,12 @@ totalRef.textContent=totalReferences
         div.classList.add('flex','gap-10', 'mt-3','items-center','justify-center');
         const supp=document.createElement('button')
         supp.textContent='suppreme'
-        supp.className = 'bg-red-500 text-white px-3 py-2 rounded';
+        supp.dataset.id = plant.id
+        supp.className = 'bg-red-500 text-white px-3 py-2 rounded suppreme';
         const modifier=document.createElement('button')
         modifier.textContent='modifier'
-        modifier.className = 'bg-green-500 text-white px-3 py-2 rounded';
+        modifier.className = 'bg-green-500 text-white px-3 py-2 rounded modifier ';
+        modifier.dataset.id = plant.id
        div.append(supp,modifier)
 
         card.append(img, nomplant, snomplant, prix, category, exposition, quantity, stock,div);
@@ -123,12 +128,13 @@ const inputexpo=document.querySelector('#Expo')
 const inputQuantité=document.querySelector('#Quantité')
 const inputprice=document.querySelector('#price')
 const inputimage=document.querySelector('.image')
+let idModifier = null
  const regexnom = /^[a-zA-ZÀ-ÿ\s-]+$/;
  const regexprix=/^\d+([.,]\d{1,2})?$/
  const regexcuantité= /^[1-9][0-9]*$|^0$/
 function ajouteplante() {
 
-    if (!regexnom.test(inputNomcommun.value)) {
+    if (!regexnom.test(inputNomcommun.value && inputnoms.value)) {
         return;
     }
 
@@ -141,6 +147,7 @@ function ajouteplante() {
     }
 
     const plante = {
+        id:plants.length,
         name: inputNomcommun.value,
         scientificName: inputnoms.value,
         category: inputcategory.value,
@@ -157,8 +164,56 @@ function ajouteplante() {
 }
 console.log(formPlante)
 formPlante.addEventListener('submit',(e)=>{
-ajouteplante()
+    e.preventDefault()
+    if (idModifier!==null){
+        const plant = plants.find((p) => p.id === idModifier);
+
+        plant.name = inputNomcommun.value;
+        plant.scientificName = inputnoms.value;
+        plant.category = inputcategory.value;
+        plant.exposition = inputexpo.value;
+        plant.quantity = Number(inputQuantité.value);
+        plant.price = Number(inputprice.value);
+        plant.image = inputimage.value;}
+    else{
+ajouteplante()}
+ aficherdata();
+ modal.classList.add('hidden')
+ console.log(plants)
+ formPlante.reset()
+ idModifier = null;
 })
+function modifierPlant(plant) {
+    inputNomcommun.value = plant.name;
+    inputnoms.value = plant.scientificName;
+    inputcategory.value = plant.category;
+    inputexpo.value = plant.exposition;
+    inputQuantité.value = plant.quantity;
+    inputprice.value = plant.price;
+    inputimage.value = plant.image;
+}
+
+plantcontainer.addEventListener('click' , (e)=>{
+const btnmodider=e.target.closest('.modifier')
+const btnsuppreme=e.target.closest('.suppreme')
+if(btnmodider){
+    modal.classList.remove('hidden')
+    idModifier=btnmodider.dataset.id
+    const  modifer= plants.find((plant)=>plant.id===idModifier)
+    modifierPlant(modifer)
+}
+if(btnsuppreme){
+    console.log("hi btn sup")
+    const  id=btnsuppreme.dataset.id
+   plants= plants.filter((plant)=>plant.id!==id)
+ aficherdata()
+ console.log(plants)
+}
+})
+
+
+
+
 
 
 
