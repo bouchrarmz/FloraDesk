@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" class="scroll-smooth">
 
 <head>
     <meta charset="UTF-8">
@@ -7,11 +7,11 @@
 
     <title>FloraDesk </title>
 
-    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 
-<body class="bg-[#F7F9F5] text-[#234438]">
+<body class="bg-[#F7F9F5] text-[#234438] ">
 
     <!-- HEADER -->
     <header class="bg-white border-b border-[#E5EAE2] px-6 md:px-10 py-4">
@@ -20,10 +20,6 @@
 
             <!-- LOGO -->
             <div class="flex items-center gap-3">
-
-                <div class="bg-[#2E624B] w-12 h-12 rounded-xl flex items-center justify-center">
-                    <i data-lucide="leaf" class="w-7 h-7 text-white"></i>
-                </div>
 
                 <h1 class="text-2xl font-bold text-[#234438]">
                     FloraDesk
@@ -38,14 +34,10 @@
                     </a>
                 </li>
 
-                <li>
-                    <a href="inventaire.html" class="text-[#617166] hover:text-[#2E624B] transition">
-                        Inventaire
-                    </a>
-                </li>
+                
 
                 <li>
-                    <a href="meteo.html" class="text-[#617166] hover:text-[#2E624B] transition">
+                    <a href="#meteo" class="text-[#617166] hover:text-[#2E624B] transition">
                         Météo
                     </a>
                 </li>
@@ -54,20 +46,13 @@
         </nav>
 
     </header>
-
-
-    <!-- MAIN -->
     <main class="min-h-screen px-6 md:px-10 py-10">
-
-        <!-- BIENVENUE -->
         <section class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-10">
 
             <div>
 
                 <h2 class="text-3xl md:text-4xl font-bold">
                     Bonjour, bienvenue sur FloraDesk
-                    <i data-lucide="sprout" class="inline w-8 h-8 text-[#65A34D]">
-                    </i>
                 </h2>
 
                 <p class="text-[#65766B] mt-3 text-lg">
@@ -77,8 +62,8 @@
             </div>
 
             <!-- BOUTON AJOUTER -->
-            <button
-                class="bg-[#2E624B] hover:bg-[#234E3B] text-white px-6 py-4 rounded-xl flex items-center gap-3 transition">
+            <button 
+                class="bg-[#2E624B] hover:bg-[#234E3B] text-white px-6 py-4 rounded-xl flex items-center gap-3 transition  ovrirmodal">
 
                 <i data-lucide="plus" class="w-5 h-5"></i>
 
@@ -101,11 +86,11 @@
 
                 </div>
 
-                <h3 class="text-4xl font-bold mt-5">
+                <h3 class="text-4xl font-bold mt-5  references">
                     48
                 </h3>
 
-                <p class="text-[#68786D] mt-5 text-sm">
+                <p id="toutescatégories" class="text-[#68786D] mt-5 text-sm">
                     Toutes catégories confondues
                 </p>
 
@@ -126,7 +111,7 @@
 
                 </div>
 
-                <h3 class="text-4xl font-bold mt-5">
+                <h3 class="text-4xl font-bold mt-5 totalstock">
                     1 284
                 </h3>
 
@@ -151,11 +136,11 @@
 
                 </div>
 
-                <h3 class="text-4xl font-bold mt-5">
-                    24 850 DH
+                <h3 id="prices" class="text-4xl font-bold mt-5">
+                     
                 </h3>
 
-                <p class="text-[#68786D] mt-5 text-sm">
+                <p   class="text-[#68786D] mt-5 text-sm">
                     Valeur de votre inventaire
                 </p>
 
@@ -164,7 +149,8 @@
 
 
         <!-- METEO -->
-        <section class="bg-[#EAF0E2] rounded-3xl p-6 md:p-9">
+        <section class="bg-[#EAF0E2] rounded-3xl p-6 md:p-9" id="meteo" >
+            
 
 
             <!-- INFORMATIONS METEO -->
@@ -203,8 +189,6 @@
                     </div>
 
                 </div>
-
-
                 <!-- VENT -->
                 <div class="flex items-center gap-4">
 
@@ -255,7 +239,7 @@
                         <i data-lucide="search" class="w-5 h-5 text-gray-500">
                         </i>
 
-                        <input type="text" placeholder="Safi, Maroc"
+                        <input type="text" placeholder="Safi" id="searchville"
                             class="outline-none w-full bg-transparent text-[#617166]">
 
                     </div>
@@ -275,45 +259,234 @@
 
             </div>
 
-
-            <!-- CONSEIL METEO -->
-            <div class="bg-[#F7F9F2] rounded-xl px-5 py-4 mt-8 flex items-center gap-3">
-
-                <i data-lucide="leaf" class="w-5 h-5 text-[#2E624B]">
-                </i>
-
-                <p class="text-[#2E624B] font-medium">
-                    Forte chaleur : surveiller l'hydratation des plantes.
-                </p>
-
-            </div>
         </section>
 
-    </main>
-    <section>
-        <form id='modal'>
-            <h1>
-                Ajoute Plantes
-            </h1>
-            <div class="felx">
-                <label for="planteName"></label>
-                <input type="text" id="planteName ">
-                <label for="scientificName"></label> scientific Name
-                <input type="text" id="scientificName">
-                <select name="" id="">
-                    <option value="">
-                        option 1
-                    </option>
-                    <option value="">
-                        Arbre fruitier
-                    </option>
-                </select>
-            </div>
-        </form>
-    </section>
+    
+<section>
 
+        <!-- Title -->
+        <div class="flex justify-between items-center mb-8">
+
+            <div>
+                <div class="flex items-center gap-3">
+                    <h2 class="text-3xl font-bold">Notre inventaire</h2>
+                </div>
+
+                <p class="text-gray-500 mt-2">
+                    Votre collection, toujours à jour.
+                </p>
+            </div>
+
+            
+
+        </div>
+
+
+        <!-- Search and Filters -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+
+            <!-- Search -->
+            <div class="flex items-center gap-3 bg-white border border-[#DDE5DA] rounded-xl px-4 py-3">
+                <i data-lucide="search" class="text-gray-500"></i>
+
+                <input
+                    type="text"
+                    placeholder="Rechercher par nom..."
+                    class="w-full outline-none"
+                >
+            </div>
+
+            <!-- Category -->
+            <select class="bg-white border border-[#DDE5DA] rounded-xl px-4 py-3 outline-none">
+                <option>Toutes les catégories</option>
+                <option>Plante d'intérieur</option>
+                <option>Aromatique</option>
+                <option>Arbre fruitier</option>
+                <option>Succulente</option>
+            </select>
+
+            <!-- Sort -->
+            <select class="bg-white border border-[#DDE5DA] rounded-xl px-4 py-3 outline-none">
+                <option>Nom A-Z</option>
+                <option>Nom Z-A</option>
+                <option>Prix croissant</option>
+                <option>Prix décroissant</option>
+            </select>
+
+            <!-- Add Button -->
+            <button class="bg-[#2F654B] text-white rounded-xl px-4 py-3 hover:bg-[#244E3B] flex items-center justify-center gap-2  ovrirmodal">
+                <i data-lucide="plus"></i>
+                Ajouter une plante
+            </button>
+
+        </div>
+</section>
+<div id="modal" class=" hidden fixed inset-0 bg-black/30 flex items-center justify-center p-4 z-50">
+
+    <div class="bg-white w-full max-w-2xl rounded-2xl p-6 md:p-8">
+
+        <!-- Header -->
+        <div class="flex justify-between items-center mb-2">
+            <h2 class="text-2xl font-bold" >Ajouter une plante</h2>
+
+            <button id="fermerModal" class="text-gray-500 text-2xl">
+                &times;
+            </button>
+        </div>
+
+        <p class="text-gray-500 mb-6">
+            Faites grandir votre inventaire.
+        </p>
+
+        <p class="text-sm text-gray-400 mb-6">
+            Les champs marqués d'un <span class="text-red-400">*</span>sont obligatoires.
+        </p>
+
+
+        <!-- Formulaire -->
+        <form id="formPlante">
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+                <!-- Nom -->
+                <div>
+                    <label class="block mb-2 ">Nom commun <span class="text-red-400">*</span></label>
+
+                    <input
+                        type="text"
+                        placeholder="Ex. Monstera Deliciosa"
+                        required
+                        class="w-full border border-gray-200 rounded-xl p-3 outline-none focus:border-[#2F654B] Nomcommun"
+                    >
+                </div>
+
+
+                <!-- Nom scientifique -->
+                <div>
+                    <label class="block mb-2">Nom scientifique <span class="text-red-400">*</span></label>
+
+                    <input
+                        type="text"
+                        placeholder="Ex. Monstera deliciosa"
+                        required
+                        class="w-full border border-gray-200 rounded-xl p-3 outline-none focus:border-[#2F654B] noms"
+                    >
+                </div>
+
+
+                <!-- Catégorie -->
+                <div>
+                    <label class="block mb-2">Catégorie <span class="text-red-400">*</span></label>
+
+                    <select
+                        required
+                        id="cat"
+                        class="w-full border border-gray-200 rounded-xl p-3 outline-none focus:border-[#2F654B]"
+                    >
+                        <option value="">Sélectionner</option>
+                        <option>Plante d'intérieur</option>
+                        <option>Aromatique</option>
+                        <option>Arbre fruitier</option>
+                        <option>Succulente</option>
+                        <option>Plante ornementale</option>
+                    </select>
+                </div>
+
+
+                <!-- Exposition -->
+                <div>
+                    <label class="block mb-2">Exposition <span class="text-red-400">*</span></label>
+
+                    <select
+                        required
+                        id="Expo"
+                        class="w-full border border-gray-200 rounded-xl p-3 outline-none focus:border-[#2F654B]"
+                    >
+                        <option value="">Sélectionner</option>
+                        <option>Plein soleil</option>
+                        <option>Lumière indirecte</option>
+                        <option>Mi-ombre</option>
+                        <option>Ombre</option>
+                    </select>
+                </div>
+                <!-- Quantité -->
+                <div>
+                    <label class="block mb-2">Quantité <span class="text-red-400">*</span></label>
+
+                    <input
+                        type="number"
+                
+                        required
+                        id="Quantité"
+                        class="w-full border border-gray-200 rounded-xl p-3 outline-none focus:border-[#2F654B]"
+                    >
+                </div>
+
+
+                <!-- Prix -->
+                <div>
+                    <label class="block mb-2">Prix unitaire (DH)<span class="text-red-400">*</span> </label>
+
+                    <input
+                        type="number"
+                        id="price"
+                        required
+                        class="w-full border border-gray-200 rounded-xl p-3 outline-none focus:border-[#2F654B]"
+                    >
+                </div>
+
+
+                <!-- Image -->
+                <div class="md:col-span-2">
+                    <label class="block mb-2">URL image </label>
+
+                    <input
+                        type="url"
+                        placeholder="https://exemple.com/plante.jpg"
+                        class="w-full border border-gray-200 rounded-xl p-3 outline-none focus:border-[#2F654B] image"
+                    >
+                </div>
+
+            </div>
+            <!-- Buttons -->
+            <div class="flex justify-end gap-3 border-t border-gray-200 mt-8 pt-5">
+
+                <button
+                    type="button"
+                    id="annuler"
+                    class="border border-gray-200 px-5 py-3 rounded-xl text-[#2F654B]"
+                >
+                    Annuler
+                </button>
+
+                <button
+                    type="submit"
+                    class="bg-[#2F654B] text-white px-5 py-3 rounded-xl hover:bg-[#244E3B] Enregistrer"
+                >
+                    Enregistrer
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+<section >
+     <div id="plantcontainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+</div>
+</section>
+
+
+
+</main>
+    
     <script>
         lucide.createIcons();
+    </script>
+    <script type="module" src="./js/main.js">    
+       
     </script>
 
 </body>
