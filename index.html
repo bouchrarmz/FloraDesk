@@ -143,29 +143,23 @@
                 <p   class="text-[#68786D] mt-5 text-sm">
                     Valeur de votre inventaire
                 </p>
-
-
         </section>
-
-
-        <!-- METEO -->
+        
+        
         <section class="bg-[#EAF0E2] rounded-3xl p-6 md:p-9" id="meteo" >
+            <p id="messageerror" class="  flex  items-center p-16 text-red-900 text-6xl "> </p>
             
-
-
             <!-- INFORMATIONS METEO -->
-            <div class="flex flex-col xl:flex-row justify-between items-center gap-8">
-
-
-                <!-- TEMPERATURE -->
+            <div  class=" flex flex-col xl:flex-row justify-between items-center gap-8">
+                <div id="meteohedden">
                 <div class="flex items-center gap-5">
 
-                    <i data-lucide="sun" class="w-14 h-14 text-[#C49A22]">
+                    <i  id="sun-run" data-lucide="sun" class="w-14 h-14 text-[#C49A22]">
                     </i>
 
                     <div>
 
-                        <p class="font-semibold mb-2 flex items-center gap-2">
+                        <p class="font-semibold mb-2 flex items-center gap-2 localisation">
 
                             <i data-lucide="map-pin" class="w-4 h-4 text-[#2E624B]">
                             </i>
@@ -176,7 +170,7 @@
 
                         <div class="flex items-center gap-4 flex-wrap">
 
-                            <h3 class="text-5xl font-bold">
+                            <h3 class="text-5xl font-bold tempirateur" >
                                 24°C
                             </h3>
 
@@ -197,11 +191,11 @@
 
                     <div>
 
-                        <p class="text-[#617166]">
+                        <p class="text-[#617166] ">
                             Vent
                         </p>
 
-                        <p class="text-xl font-semibold">
+                        <p class="text-xl font-semibold vent">
                             18 km/h
                         </p>
 
@@ -222,15 +216,15 @@
                             Précipitations
                         </p>
 
-                        <p class="text-xl font-semibold">
+                        <p class="text-xl font-semibold  Précipitations">
                             0 mm
                         </p>
 
                     </div>
 
                 </div>
-
-
+</div>
+<div>
                 <!-- RECHERCHE VILLE -->
                 <div class="flex flex-col sm:flex-row gap-3 w-full xl:w-auto">
 
@@ -246,7 +240,7 @@
 
                     <!-- ACTUALISER -->
                     <button
-                        class="bg-white border border-[#DFE6DA] rounded-xl px-5 py-4 text-[#2E624B] font-semibold hover:bg-[#F5F8F2] transition flex items-center justify-center gap-2">
+                        class="bg-white border border-[#DFE6DA] rounded-xl px-5 py-4 text-[#2E624B] font-semibold hover:bg-[#F5F8F2] transition flex items-center justify-center gap-2 Actualiser">
 
                         <i data-lucide="refresh-cw" class="w-5 h-5">
                         </i>
@@ -257,6 +251,7 @@
 
                 </div>
 
+            </div>
             </div>
 
         </section>
@@ -289,24 +284,28 @@
             <div class="flex items-center gap-3 bg-white border border-[#DDE5DA] rounded-xl px-4 py-3">
                 <i data-lucide="search" class="text-gray-500"></i>
                 <input
-                    type="text"
+                    type="search"
+                    id="nomsearch"
                     placeholder="Rechercher par nom..."
                     class="w-full outline-none"
                 >
+
+
+
             </div>
-            <select class="bg-white border border-[#DDE5DA] rounded-xl px-4 py-3 outline-none">
-                <option>Toutes les catégories</option>
-                <option>Plante d'intérieur</option>
-                <option>Aromatique</option>
-                <option>Arbre fruitier</option>
-                <option>Succulente</option>
+            <select class="bg-white border border-[#DDE5DA] rounded-xl px-4 py-3 outline-none cat">
+                <option  value="tout">Toutes les catégories</option>
+                <option value="Plante d'intérieur">Plante d'intérieur</option>
+                <option value="Aromatique">Aromatique</option>
+                <option value="Arbre fruitier">Arbre fruitier</option>
+                <option value="Succulente">Succulente</option>
             </select>
 
-            <select class="bg-white border border-[#DDE5DA] rounded-xl px-4 py-3 outline-none">
-                <option>Nom A-Z</option>
-                <option>Nom Z-A</option>
-                <option>Prix croissant</option>
-                <option>Prix décroissant</option>
+            <select class="bg-white border border-[#DDE5DA] rounded-xl px-4 py-3 outline-none tri">
+                <option value="Nom A-Z">Nom A-Z</option>
+                <option value="Nom Z-A">Nom Z-A</option>
+                <option value="Prix croissant">Prix croissant</option>
+                <option value="Prix décroissant">Prix décroissant</option>
             </select>
 
             <!-- Add Button -->
@@ -473,6 +472,35 @@
 <section >
      <div id="plantcontainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 </div>
+</section>
+<section>
+    <div id="modalSuppression" class=" hidden   fixed inset-0 bg-black/60 flex items-center justify-center z-50">
+
+        <div class="bg-white border border-gray-700 rounded-2xl p-6 w-full max-w-md mx-4 text-center">
+
+          <h2 class="text-black text-xl font-bold mb-3">
+            Confirmation de suppression
+          </h2>
+
+          <p class="text-black-400 mb-6">
+            Êtes-vous sûr de vouloir supprimer ce candidat de votre shortlist ?
+            Cette action est irréversible.
+          </p>
+
+          <div class="flex justify-center gap-3">
+
+            <button data-id="nonsup" id="annulerSuppression" class="bg-gray-700 text-white px-5 py-2 rounded-xl">
+              Annuler
+            </button>
+
+            <button data-id="sup" id="confirmerSuppression" class="bg-red-600 text-white px-5 py-2 rounded-xl">
+              Oui, supprimer
+            </button>
+
+          </div>
+        </div>
+      </div>
+    </div>
 </section>
 
 

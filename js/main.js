@@ -1,6 +1,13 @@
 import {getData} from "./api.js";
 import {getMeteo,rechercheville} from "./meteo.js";
-import { setplante, getplante } from "./localStoreg.js";
+let  plants=[]
+function setplante() {
+    localStorage.setItem("plant", JSON.stringify(plants));
+}
+
+function getplante() {
+    return JSON.parse(localStorage.getItem("plant")) || [];
+}
 const fermerModal=document.querySelector('#fermerModal')
 const modal=document.querySelector('#modal')
 const btnsovrir=document.querySelectorAll('.ovrirmodal')
@@ -46,15 +53,17 @@ console.log(totalstock)
 //     return acc;
 // }, 0);
 // totalRef.textContent=totalReferences
- const data = await getData();
- let plants=[];
- 
- plants.push(...data.plants);
- console.log(plants)
-setplante("plants",plants)
-async function aficherdata() {
+ plants = getplante();
+
+if (plants.length === 0) {
+    const data = await getData();
+    plants = data.plants;
+    setplante();
+}
+ plants=getplante();
+async function aficherdata(plantes = plants) {
 // totalprices
-// let plants=getplante("plantes");
+ 
  const sum =plants.reduce((accumulator,plant) => accumulator + plant.price , 0);
 totalprices.textContent=sum+"DH"
 // totalquantity
@@ -69,7 +78,7 @@ const totalReferences = plants.reduce((acc, plant) => {
 }, 0);
 totalRef.textContent=totalReferences
  plantcontainer.innerHTML = "";
-    plants.forEach((plant) => {
+    plantes.forEach((plant) => {
         const card = document.createElement('div');
         card.className = 'bg-white rounded-xl shadow p-4';
         const img = document.createElement('img');
@@ -147,7 +156,7 @@ function ajouteplante() {
     }
 
     const plante = {
-        id:plants.length,
+        id: `plt-${Date.now()}`,
         name: inputNomcommun.value,
         scientificName: inputnoms.value,
         category: inputcategory.value,
@@ -161,6 +170,7 @@ function ajouteplante() {
     plants.push(plante);
 
     aficherdata();
+    setplante()
 }
 console.log(formPlante)
 formPlante.addEventListener('submit',(e)=>{
@@ -174,7 +184,9 @@ formPlante.addEventListener('submit',(e)=>{
         plant.exposition = inputexpo.value;
         plant.quantity = Number(inputQuantité.value);
         plant.price = Number(inputprice.value);
-        plant.image = inputimage.value;}
+        plant.image = inputimage.value;
+     setplante()
+    }
     else{
 ajouteplante()}
  aficherdata();
@@ -192,7 +204,12 @@ function modifierPlant(plant) {
     inputprice.value = plant.price;
     inputimage.value = plant.image;
 }
+const modalSuppression= document.querySelector('#modalSuppression')
+const annulerSuppression= document.querySelector('#annulerSuppression')
+const confirmerSuppression= document.querySelector('#confirmerSuppression')
 
+
+console.log(modalSuppression);
 plantcontainer.addEventListener('click' , (e)=>{
 const btnmodider=e.target.closest('.modifier')
 const btnsuppreme=e.target.closest('.suppreme')
@@ -201,17 +218,150 @@ if(btnmodider){
     idModifier=btnmodider.dataset.id
     const  modifer= plants.find((plant)=>plant.id===idModifier)
     modifierPlant(modifer)
+   
 }
 if(btnsuppreme){
     console.log("hi btn sup")
-    const  id=btnsuppreme.dataset.id
-   plants= plants.filter((plant)=>plant.id!==id)
- aficherdata()
- console.log(plants)
+   modalSuppression.classList.remove('hidden');
+ confirmerSuppression.dataset.id = btnsuppreme.dataset.id;
+ console.log(modalSuppression.className);
+}
+})
+modalSuppression.addEventListener('click', (e) => {
+    if (e.target.closest('#annulerSuppression')) {
+        modalSuppression.classList.add('hidden');
+    }
+    if (e.target.closest('#confirmerSuppression')) {
+
+        const id =confirmerSuppression.dataset.id;
+
+        plants = plants.filter((plant) => plant.id !== id);
+        setplante();
+        aficherdata();
+
+        modalSuppression.classList.add('hidden');
+    }
+});
+// tri recherch filtrage
+const inputsearch=document.querySelector('#nomsearch')
+const selectcat=document.querySelector('.cat')
+const selecttri=document.querySelector('.tri')
+function searchplant() {
+    inputsearch.addEventListener('input', function() {
+      console.log(inputsearch.value)
+        const nomsearch = inputsearch.value.trim().toLowerCase();
+       const  planteserch =plants.filter((plant) => plant.name.toLowerCase().includes(nomsearch) );
+        aficherdata(planteserch);
+    });
+}searchplant();
+function filterplante(){
+selectcat.addEventListener('change',()=>{
+    const cate=selectcat.value.trim()
+ if(cate==="tout"){
+     aficherdata(plants)
+ }
+ if(cate==="Plante d'intérieur"){
+    const ct=plants.filter((plant)=> plant.category==="Plante d'intérieur")
+ aficherdata(ct)
+}
+   
+   if(cate==="Aromatique"){
+const ctA=plants.filter((plant)=> plant.category==="Aromatique")
+ aficherdata(ctA)
+}
+    
+if(cate==="Arbre fruitier"){
+const ctB=plants.filter((plant)=> plant.category==="Arbre fruitier")
+ aficherdata(ctB)
+}
+    
+if(cate==="Succulente"){
+const ctC=plants.filter((plant)=> plant.category==="Succulente")
+ aficherdata(ctC)
 }
 })
 
+}
+filterplante()
+function triplante(){
+selecttri.addEventListener('change',()=>{
+ const tri= selecttri.value
+if (tri==="Nom A-Z"){
+   const triA = plants.sort((a,b)=>a.name.localeCompare(b.name))
+   aficherdata(triA)
+}
+if (tri==="Nom Z-A"){
+   const triZ = plants.sort((a,b)=>b.name.localeCompare(a.name))
+   aficherdata(triZ)
+}
+if (tri==="Prix croissant"){
+   const triprix = plants.sort((a,b)=>a.price-b.price)
+   
+   aficherdata(triprix)
+}
+if (tri==="Prix décroissant"){
+   const triprixB = plants.sort((a,b)=>b.price-a.price)
+   aficherdata(triprixB)
+}
+})
+}
+triplante()
+ const localisation=document.querySelector('.localisation')
+ const tempirateur=document.querySelector('.tempirateur')
+ const searchville=document.querySelector('#searchville')
+  const Actualiser=document.querySelector('.Actualiser')
+ const  messageerr=document.querySelector('#messageerror')
+ const  meteohedden=document.querySelector('#meteohedden')
+ const  Précipitations=document.querySelector('.Précipitations')
+  const vent =document.querySelector('.vent')
+   const cas=document.querySelector('#sun-run')
 
+   
+console.log(Actualiser
+)
+function meteo() {
+    Actualiser.addEventListener('click', async () => {
+
+        const ville = searchville.value.trim();
+        
+        if (ville === "") {
+             
+              meteohedden.classList.add('hidden')
+              messageerr.textContent='entre une ville'
+            return;
+        }
+
+        const dataVille = await rechercheville(ville);
+
+        if (!dataVille.results || dataVille.results.length === 0) {
+           
+            meteohedden.classList.add('hidden')
+             messageerr.textContent='Ville introuvable !'
+            return;
+        }
+        
+         messageerr.textContent=''
+        meteohedden.classList.remove('hidden')
+
+        const latitude = dataVille.results[0].latitude;
+        const longitude = dataVille.results[0].longitude;
+        const dataMeteo = await getMeteo(latitude, longitude);
+       console.log(dataMeteo)
+        tempirateur.textContent =
+            dataMeteo.current.temperature_2m + " °C";
+             Précipitations.textContent=
+             dataMeteo.current.precipitation + ' ' +"mm";
+             vent.textContent=dataMeteo.current.wind_speed_10m +" "+ "km/h";
+             localisation.textContent=ville +', Maroc'
+             if (dataMeteo.current.precipitation>0){
+                cas.classList.add('cloud-rain')
+             }
+
+    });
+
+}
+
+meteo();
 
 
 
