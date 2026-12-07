@@ -74,21 +74,7 @@ if (plants.length === 0) {
 }
  plants=getplante();
 async function aficherdata(plantes = plants) {
-// // totalprices
- 
-//  const sum =plants.reduce((accumulator,plant) => accumulator + plant.price , 0);
-// totalprices.textContent=sum+"DH"
-// // totalquantity
-// const totolquantity=plants.reduce((accumulator,plant) => accumulator + plant.quantity , 0);
-// totalstock.textContent= totolquantity 
-// // totalReferences
-// const totalReferences = plants.reduce((acc, plant) => {
-//     if (plant.quantity > 0) {
-//         return acc + 1;
-//     }
-//     return acc;
-// }, 0);
-// totalRef.textContent=totalReferences
+
  plantcontainer.innerHTML = "";
     plantes.forEach((plant) => {
         const card = document.createElement('div');
@@ -113,7 +99,6 @@ async function aficherdata(plantes = plants) {
         const quantity = document.createElement('p');
         quantity.textContent = 'Quantity : ' + plant.quantity;
         const stock = document.createElement('p');
-
         if (plant.quantity <= 5) {
             stock.textContent = 'Stock critique';
             stock.className = 'text-orange-600 rounded ';
@@ -350,6 +335,17 @@ function filtrerTrierSearch() {
             b.price - a.price
         );
     }
+    if (tri === "Quantité croissante") {
+        resultat.sort((a, b) =>
+            a.quantity - b.quantity
+        );
+    }
+
+    if (tri === "Quantité décroissante") {
+        resultat.sort((a, b) =>
+            b.quantity - a.quantity
+        );
+    }
 
     aficherdata(resultat);
 }
@@ -371,6 +367,7 @@ const Précipitations = document.querySelector('.Précipitations');
 const vent = document.querySelector('.vent');
 const cas = document.querySelector('#sun-run');
 const advic = document.querySelector('.advic');
+const loader = document.querySelector('#loader');
 
 // LocalStorage
 function setmeteo(dataMeteo) {
@@ -402,40 +399,60 @@ function afficherMeteo(dville) {
 // Recherche météo
 function meteo() {
     actualiser.addEventListener('click', async () => {
+
         const ville = searchville.value.trim();
+
         if (ville === "") {
             meteohedden.classList.add('hidden');
             messageerr.textContent = 'Entre une ville';
             return;
         }
-        const dataVille = await rechercheville(ville);
 
-        if (!dataVille.results || dataVille.results.length === 0) {
-            meteohedden.classList.add('hidden');
-            messageerr.textContent = 'Ville introuvable !';
-            return;
+        loader.classList.remove('hidden');
+
+        try {
+            const dataVille = await rechercheville(ville);
+
+            if (!dataVille.results || dataVille.results.length === 0) {
+                meteohedden.classList.add('hidden');
+                messageerr.textContent = 'Ville introuvable !';
+                return;
+            }
+
+            messageerr.textContent = '';
+
+            const latitude = dataVille.results[0].latitude;
+            const longitude = dataVille.results[0].longitude;
+
+            const dataMeteo = await getMeteo(latitude, longitude);
+
+            const dville = {
+                tempirateur: dataMeteo.current.temperature_2m + " °C",
+                Précipitations: dataMeteo.current.precipitation + " mm",
+                vent: dataMeteo.current.wind_speed_10m + " km/h",
+                localisation: ville + ', Maroc',
+                advic: getIrrigationAdvice(
+                    dataMeteo.current.temperature_2m,
+                    dataMeteo.current.precipitation
+                ),
+                precipitation: dataMeteo.current.precipitation
+            };
+
+            afficherMeteo(dville);
+            setmeteo(dville);
+
+        } catch (error) {
+
+            messageerr.textContent = "Erreur lors du chargement";
+
+        } finally {
+
+            loader.classList.add('hidden');
+
         }
-
-        messageerr.textContent = '';
-        const latitude = dataVille.results[0].latitude;
-        const longitude = dataVille.results[0].longitude;
-        const dataMeteo = await getMeteo(latitude, longitude);
-        const dville = {
-            tempirateur: dataMeteo.current.temperature_2m + " °C",
-            Précipitations: dataMeteo.current.precipitation + " mm",
-            vent: dataMeteo.current.wind_speed_10m + " km/h",
-            localisation: ville + ', Maroc',
-            advic: getIrrigationAdvice(
-                dataMeteo.current.temperature_2m,
-                dataMeteo.current.precipitation
-            ),
-            precipitation: dataMeteo.current.precipitation
-        };
-        // Afficher et sauvegarder
-        afficherMeteo(dville);
-        setmeteo(dville);
     });
 }
+
 meteo();
 // Récupérer la dernière météo au chargement de la page
 const ancienneMeteo = getmeteo();
