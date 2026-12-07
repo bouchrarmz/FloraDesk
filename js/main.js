@@ -1,5 +1,5 @@
 import {getData} from "./api.js";
-import {getMeteo,rechercheville} from "./meteo.js";
+import {getMeteo,rechercheville,getIrrigationAdvice} from "./meteo.js";
 let  plants=[]
 function setplante() {
     localStorage.setItem("plant", JSON.stringify(plants));
@@ -23,10 +23,23 @@ btns.addEventListener('click', (e)=>{
 annuler.addEventListener('click',(e)=>{
 
          modal.classList.add('hidden')
+         formPlante.reset()
+         msgErrNom.textContent = "";
+    msgErrNoms.textContent = "";
+    msgErrQuantité.textContent = "";
+    msgErrPrix.textContent = "";
+
     }
 )
 fermerModal.addEventListener('click',()=>{
     modal.classList.add('hidden')
+    formPlante.reset()
+    msgErrNom.textContent = "";
+    msgErrNoms.textContent = "";
+    msgErrQuantité.textContent = "";
+    msgErrPrix.textContent = "";
+
+
 })
 const plantcontainer = document.querySelector('#plantcontainer');
 const toutescatégories = document.querySelector('#toutescatégories');
@@ -35,35 +48,9 @@ const totalprices = document.querySelector('#prices');
  const totalRef=document.querySelector('.references')
 console.log(totalstock)
 
-// const data = await getData();
-//  let plants=[];
-//  plants.push(...data.plants);
-//  console.log(plants)
-// // totalprices
-//  const sum =plants.reduce((accumulator,plant) => accumulator + plant.price , 0);
-// totalprices.textContent=sum+"DH"
-// // totalquantity
-// const totolquantity=plants.reduce((accumulator,plant) => accumulator + plant.quantity , 0);
-// totalstock.textContent= totolquantity 
-// // totalReferences
-// const totalReferences = plants.reduce((acc, plant) => {
-//     if (plant.quantity > 0) {
-//         return acc + 1;
-//     }
-//     return acc;
-// }, 0);
-// totalRef.textContent=totalReferences
- plants = getplante();
-
-if (plants.length === 0) {
-    const data = await getData();
-    plants = data.plants;
-    setplante();
-}
- plants=getplante();
-async function aficherdata(plantes = plants) {
+// KPIs
+function dashbord(){
 // totalprices
- 
  const sum =plants.reduce((accumulator,plant) => accumulator + plant.price , 0);
 totalprices.textContent=sum+"DH"
 // totalquantity
@@ -77,6 +64,31 @@ const totalReferences = plants.reduce((acc, plant) => {
     return acc;
 }, 0);
 totalRef.textContent=totalReferences
+}
+ 
+ plants = getplante();
+if (plants.length === 0) {
+    const data = await getData();
+    plants = data.plants;
+    setplante();
+}
+ plants=getplante();
+async function aficherdata(plantes = plants) {
+// // totalprices
+ 
+//  const sum =plants.reduce((accumulator,plant) => accumulator + plant.price , 0);
+// totalprices.textContent=sum+"DH"
+// // totalquantity
+// const totolquantity=plants.reduce((accumulator,plant) => accumulator + plant.quantity , 0);
+// totalstock.textContent= totolquantity 
+// // totalReferences
+// const totalReferences = plants.reduce((acc, plant) => {
+//     if (plant.quantity > 0) {
+//         return acc + 1;
+//     }
+//     return acc;
+// }, 0);
+// totalRef.textContent=totalReferences
  plantcontainer.innerHTML = "";
     plantes.forEach((plant) => {
         const card = document.createElement('div');
@@ -103,13 +115,10 @@ totalRef.textContent=totalReferences
         quantity.textContent = 'Quantity : ' + plant.quantity;
         const stock = document.createElement('p');
 
-        if (plant.quantity > 0) {
-            stock.textContent = 'In stock';
-            stock.className = 'text-green-600';
-        } else {
-            stock.textContent = 'Out of stock';
-            stock.className = 'text-red-600';
-        }
+        if (plant.quantity <= 5) {
+            stock.textContent = 'Stock critique';
+            stock.className = 'text-orange-600 rounded ';
+        } 
         const div=document.createElement('div')
         div.classList.add('flex','gap-10', 'mt-3','items-center','justify-center');
         const supp=document.createElement('button')
@@ -127,8 +136,9 @@ totalRef.textContent=totalReferences
         plantcontainer.append(card);
     });
 }
-
+dashbord()
 aficherdata();
+
 // form
 const inputNomcommun=document.querySelector('.Nomcommun')
 const inputnoms=document.querySelector('.noms')
@@ -137,44 +147,76 @@ const inputexpo=document.querySelector('#Expo')
 const inputQuantité=document.querySelector('#Quantité')
 const inputprice=document.querySelector('#price')
 const inputimage=document.querySelector('.image')
+const msgErrNom=document.querySelector('#msgErrNom')
+const msgErrNoms=document.querySelector('#msgErrNoms')
+const msgErrQuantité=document.querySelector('#msgErrQuantité')
+const msgErrPrix=document.querySelector('#msgErrPrix')
+
+
 let idModifier = null
  const regexnom = /^[a-zA-ZÀ-ÿ\s-]+$/;
  const regexprix=/^\d+([.,]\d{1,2})?$/
  const regexcuantité= /^[1-9][0-9]*$|^0$/
-function ajouteplante() {
+ function validation() {
+    msgErrNom.textContent = "";
+    msgErrNoms.textContent = "";
+    msgErrQuantité.textContent = "";
+    msgErrPrix.textContent = "";
+    let valid=true;
+    if (!regexnom.test(inputNomcommun.value)) {
+        msgErrNom.textContent = "Nom commun invalide";
+        valid=false;
+    }
 
-    if (!regexnom.test(inputNomcommun.value && inputnoms.value)) {
-        return;
+    if (!regexnom.test(inputnoms.value)) {
+        msgErrNoms.textContent = "Nom scientifique invalide";
+        valid=false;
     }
 
     if (!regexcuantité.test(inputQuantité.value)) {
-        return;
+        msgErrQuantité.textContent = "Quantité invalide";
+        valid=false;
     }
 
     if (!regexprix.test(inputprice.value)) {
+        msgErrPrix.textContent = "Prix invalide";
+        valid=false;
+    }
+    if(!valid){
+        return false;
+    }
+    return true;
+}
+function ajouteplante() {
+
+     if (!validation()) {
         return;
     }
-
+else{
     const plante = {
         id: `plt-${Date.now()}`,
         name: inputNomcommun.value,
         scientificName: inputnoms.value,
         category: inputcategory.value,
         exposition: inputexpo.value,
-        watering: "Faible",
+        watering: "-",
         quantity: Number(inputQuantité.value),
         price: Number(inputprice.value.replace(',', '.')),
         image: inputimage.value
     };
 
     plants.push(plante);
-
+}
     aficherdata();
     setplante()
+    
 }
 console.log(formPlante)
 formPlante.addEventListener('submit',(e)=>{
     e.preventDefault()
+     if (!validation()) {
+        return;
+    }
     if (idModifier!==null){
         const plant = plants.find((p) => p.id === idModifier);
 
@@ -183,12 +225,14 @@ formPlante.addEventListener('submit',(e)=>{
         plant.category = inputcategory.value;
         plant.exposition = inputexpo.value;
         plant.quantity = Number(inputQuantité.value);
-        plant.price = Number(inputprice.value);
+        plant.price = Number(inputprice.value.replace(',', '.'));
         plant.image = inputimage.value;
      setplante()
     }
     else{
-ajouteplante()}
+
+       ajouteplante()
+}
  aficherdata();
  modal.classList.add('hidden')
  console.log(plants)
@@ -218,6 +262,7 @@ if(btnmodider){
     idModifier=btnmodider.dataset.id
     const  modifer= plants.find((plant)=>plant.id===idModifier)
     modifierPlant(modifer)
+dashbord()
    
 }
 if(btnsuppreme){
@@ -238,6 +283,7 @@ modalSuppression.addEventListener('click', (e) => {
         plants = plants.filter((plant) => plant.id !== id);
         setplante();
         aficherdata();
+         dashbord()
 
         modalSuppression.classList.add('hidden');
     }
@@ -246,92 +292,86 @@ modalSuppression.addEventListener('click', (e) => {
 const inputsearch=document.querySelector('#nomsearch')
 const selectcat=document.querySelector('.cat')
 const selecttri=document.querySelector('.tri')
-function searchplant() {
-    inputsearch.addEventListener('input', function() {
-      console.log(inputsearch.value)
-        const nomsearch = inputsearch.value.trim().toLowerCase();
-       const  planteserch =plants.filter((plant) => plant.name.toLowerCase().includes(nomsearch) );
-        aficherdata(planteserch);
-    });
-}searchplant();
-function filterplante(){
-selectcat.addEventListener('change',()=>{
-    const cate=selectcat.value.trim()
- if(cate==="tout"){
-     aficherdata(plants)
- }
- if(cate==="Plante d'intérieur"){
-    const ct=plants.filter((plant)=> plant.category==="Plante d'intérieur")
- aficherdata(ct)
-}
-   
-   if(cate==="Aromatique"){
-const ctA=plants.filter((plant)=> plant.category==="Aromatique")
- aficherdata(ctA)
-}
-    
-if(cate==="Arbre fruitier"){
-const ctB=plants.filter((plant)=> plant.category==="Arbre fruitier")
- aficherdata(ctB)
-}
-    
-if(cate==="Succulente"){
-const ctC=plants.filter((plant)=> plant.category==="Succulente")
- aficherdata(ctC)
-}
-})
 
+function filtrerTrierSearch() {
+    let resultat = [...plants];
+    const nom = inputsearch.value.trim().toLowerCase();
+    resultat = resultat.filter((plant) =>
+        plant.name.toLowerCase().includes(nom) ||
+        plant.scientificName.toLowerCase().includes(nom)
+    );
+    const categorie = selectcat.value;
+    if (categorie !== "tout") {
+        resultat = resultat.filter((plant) =>
+            plant.category === categorie
+        );
+    }
+    const tri = selecttri.value;
+
+    if (tri === "Nom A-Z") {
+        resultat.sort((a, b) =>
+            a.name.localeCompare(b.name)
+        );
+    }
+
+    if (tri === "Nom Z-A") {
+        resultat.sort((a, b) =>
+            b.name.localeCompare(a.name)
+        );
+    }
+
+    if (tri === "Prix croissant") {
+        resultat.sort((a, b) =>
+            a.price - b.price
+        );
+    }
+
+    if (tri === "Prix décroissant") {
+        resultat.sort((a, b) =>
+            b.price - a.price
+        );
+    }
+
+    aficherdata(resultat);
 }
-filterplante()
-function triplante(){
-selecttri.addEventListener('change',()=>{
- const tri= selecttri.value
-if (tri==="Nom A-Z"){
-   const triA = plants.sort((a,b)=>a.name.localeCompare(b.name))
-   aficherdata(triA)
-}
-if (tri==="Nom Z-A"){
-   const triZ = plants.sort((a,b)=>b.name.localeCompare(a.name))
-   aficherdata(triZ)
-}
-if (tri==="Prix croissant"){
-   const triprix = plants.sort((a,b)=>a.price-b.price)
-   
-   aficherdata(triprix)
-}
-if (tri==="Prix décroissant"){
-   const triprixB = plants.sort((a,b)=>b.price-a.price)
-   aficherdata(triprixB)
-}
-})
-}
-triplante()
+inputsearch.addEventListener('input', filtrerTrierSearch);
+
+selectcat.addEventListener('change', filtrerTrierSearch);
+
+selecttri.addEventListener('change', filtrerTrierSearch);
+
+//meteo
  const localisation=document.querySelector('.localisation')
  const tempirateur=document.querySelector('.tempirateur')
  const searchville=document.querySelector('#searchville')
-  const Actualiser=document.querySelector('.Actualiser')
+  const actualiser=document.querySelector('.Actualiser')
  const  messageerr=document.querySelector('#messageerror')
  const  meteohedden=document.querySelector('#meteohedden')
  const  Précipitations=document.querySelector('.Précipitations')
   const vent =document.querySelector('.vent')
-   const cas=document.querySelector('#sun-run')
+const cas=document.querySelector('#sun-run')
+const advic =document.querySelector('.advic')
 
+function setmeteo(){
+localStorage.setItem('ville', JSON.stringify(dataMeteo))
+
+}
+function getmeteo(){
+  return  JSON.parse(localStorage.getItem('ville'))|| []
+}
    
-console.log(Actualiser
-)
+console.log(actualiser)
 function meteo() {
-    Actualiser.addEventListener('click', async () => {
-
+    actualiser.addEventListener('click', async()=>{
         const ville = searchville.value.trim();
-        
         if (ville === "") {
              
               meteohedden.classList.add('hidden')
               messageerr.textContent='entre une ville'
             return;
         }
-
         const dataVille = await rechercheville(ville);
+        
 
         if (!dataVille.results || dataVille.results.length === 0) {
            
@@ -356,8 +396,11 @@ function meteo() {
              if (dataMeteo.current.precipitation>0){
                 cas.classList.add('cloud-rain')
              }
+             advic.textContent=getIrrigationAdvice(dataMeteo.current.temperature_2m + " °C",dataMeteo.current.precipitation)
+            cas.classList.remove('cloud-rain')
 
     });
+     
 
 }
 

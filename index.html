@@ -10,9 +10,7 @@
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
 </head>
-
 <body class="bg-[#F7F9F5] text-[#234438] ">
-
     <!-- HEADER -->
     <header class="bg-white border-b border-[#E5EAE2] px-6 md:px-10 py-4">
 
@@ -152,6 +150,10 @@
             <!-- INFORMATIONS METEO -->
             <div  class=" flex flex-col xl:flex-row justify-between items-center gap-8">
                 <div id="meteohedden">
+                    <div>
+                    <p class="rounded p-3 bg-[#2E624B] text-white advic">
+                    </p>
+                </div>
                 <div class="flex items-center gap-5">
 
                     <i  id="sun-run" data-lucide="sun" class="w-14 h-14 text-[#C49A22]">
@@ -223,8 +225,9 @@
                     </div>
 
                 </div>
-</div>
-<div>
+                
+
+
                 <!-- RECHERCHE VILLE -->
                 <div class="flex flex-col sm:flex-row gap-3 w-full xl:w-auto">
 
@@ -252,7 +255,7 @@
                 </div>
 
             </div>
-            </div>
+            
 
         </section>
 
@@ -271,13 +274,7 @@
                     Votre collection, toujours à jour.
                 </p>
             </div>
-
-            
-
         </div>
-
-
-        
         <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
 
             
@@ -302,6 +299,7 @@
             </select>
 
             <select class="bg-white border border-[#DDE5DA] rounded-xl px-4 py-3 outline-none tri">
+                <option value="">Choisir un tri</option>
                 <option value="Nom A-Z">Nom A-Z</option>
                 <option value="Nom Z-A">Nom Z-A</option>
                 <option value="Prix croissant">Prix croissant</option>
@@ -353,9 +351,10 @@
                         required
                         class="w-full border border-gray-200 rounded-xl p-3 outline-none focus:border-[#2F654B] Nomcommun"
                     >
+                    <p id="msgErrNom" class="text-red-500 text-sm"> </p>
                 </div>
 
-
+ 
                 <!-- Nom scientifique -->
                 <div>
                     <label class="block mb-2">Nom scientifique <span class="text-red-400">*</span></label>
@@ -366,6 +365,7 @@
                         required
                         class="w-full border border-gray-200 rounded-xl p-3 outline-none focus:border-[#2F654B] noms"
                     >
+                    <p id="msgErrNoms" class="text-red-500 text-sm"></p>
                 </div>
 
 
@@ -415,6 +415,7 @@
                         id="Quantité"
                         class="w-full border border-gray-200 rounded-xl p-3 outline-none focus:border-[#2F654B]"
                     >
+                    <p id="msgErrQuantité" class="text-red-500 text-sm"></p>
                 </div>
 
 
@@ -426,8 +427,10 @@
                         type="number"
                         id="price"
                          step="0.01"
+                         
                         class="w-full border border-gray-200 rounded-xl p-3 outline-none focus:border-[#2F654B]"
                     >
+                    <p id="msgErrPrix" class="text-red-500 text-sm"></p>
                 </div>
 
 
@@ -517,3 +520,11 @@
 </body>
 
 </html>
+<ul>
+    <li>
+
+    </li>
+    <li>
+
+    </li>
+</ul>

@@ -16,3 +16,14 @@ export async function getMeteo(latitude, longitude) {
     return data;
     
 }
+ export function getIrrigationAdvice(temperature, precipitation) {
+  if (precipitation > 0) {
+    return "Des précipitations sont enregistrées actuellement. Vérifiez l'humidité du sol avant d'arroser.";
+  }
+
+  if (temperature >= 30) {
+    return "Temps chaud : surveillez l'humidité du sol. Si nécessaire, privilégiez un arrosage tôt le matin ou en soirée.";
+  }
+
+  return "Aucune précipitation enregistrée actuellement. Vérifiez l'humidité du sol avant d'arroser.";
+}
