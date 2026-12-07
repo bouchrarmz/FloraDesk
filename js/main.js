@@ -223,6 +223,7 @@ formPlante.addEventListener('submit',(e)=>{
        ajouteplante()
 }
  aficherdata();
+ dashbord();
  modal.classList.add('hidden')
  console.log(plants)
  formPlante.reset()
@@ -409,6 +410,7 @@ function meteo() {
         }
 
         loader.classList.remove('hidden');
+        messageerr.textContent = '';
 
         try {
             const dataVille = await rechercheville(ville);
