@@ -51,10 +51,10 @@ console.log(totalstock)
 // KPIs
 function dashbord(){
 // totalprices
- const sum =plants.reduce((accumulator,plant) => accumulator + plant.price , 0);
+ const sum =plants.reduce((acc,plant) => acc + (plant.price * plant.quantity) , 0);
 totalprices.textContent=sum+"DH"
 // totalquantity
-const totolquantity=plants.reduce((accumulator,plant) => accumulator + plant.quantity , 0);
+const totolquantity=plants.reduce((acc,plant) => acc+ plant.quantity , 0);
 totalstock.textContent= totolquantity 
 // totalReferences
 const totalReferences = plants.reduce((acc, plant) => {
