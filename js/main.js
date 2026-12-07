@@ -108,7 +108,6 @@ async function aficherdata(plantes = plants) {
 
         const category = document.createElement('p');
         category.textContent = plant.category;
-
         const exposition = document.createElement('p');
         exposition.textContent = plant.exposition;
         const quantity = document.createElement('p');
@@ -129,7 +128,12 @@ async function aficherdata(plantes = plants) {
         modifier.textContent='modifier'
         modifier.className = 'bg-green-500 text-white px-3 py-2 rounded modifier ';
         modifier.dataset.id = plant.id
-       div.append(supp,modifier)
+        const add=document.createElement('button')
+        add.textContent='add'
+        add.className = 'bg-green-500 text-white px-3 py-2 rounded add ';
+        add.dataset.category = plant.category
+        
+       div.append(supp,modifier,add)
 
         card.append(img, nomplant, snomplant, prix, category, exposition, quantity, stock,div);
 
@@ -248,15 +252,19 @@ function modifierPlant(plant) {
     inputprice.value = plant.price;
     inputimage.value = plant.image;
 }
+
+
+
 const modalSuppression= document.querySelector('#modalSuppression')
 const annulerSuppression= document.querySelector('#annulerSuppression')
 const confirmerSuppression= document.querySelector('#confirmerSuppression')
 
-
-console.log(modalSuppression);
+// modification et  supprision 
 plantcontainer.addEventListener('click' , (e)=>{
 const btnmodider=e.target.closest('.modifier')
 const btnsuppreme=e.target.closest('.suppreme')
+const btnadd=e.target.closest('.add')
+
 if(btnmodider){
     modal.classList.remove('hidden')
     idModifier=btnmodider.dataset.id
@@ -270,6 +278,16 @@ if(btnsuppreme){
    modalSuppression.classList.remove('hidden');
  confirmerSuppression.dataset.id = btnsuppreme.dataset.id;
  console.log(modalSuppression.className);
+}
+if(btnadd){
+   console.log('sy hi')
+   const cat= btnadd.dataset.category
+   plants.forEach((plnt)=>{
+    if(plnt.category===cat){
+        card.classList.add('bg-red-400')
+
+    }
+   })
 }
 })
 modalSuppression.addEventListener('click', (e) => {
@@ -304,6 +322,7 @@ function filtrerTrierSearch() {
     if (categorie !== "tout") {
         resultat = resultat.filter((plant) =>
             plant.category === categorie
+
         );
     }
     const tri = selecttri.value;
@@ -340,82 +359,86 @@ selectcat.addEventListener('change', filtrerTrierSearch);
 
 selecttri.addEventListener('change', filtrerTrierSearch);
 
-//meteo
- const localisation=document.querySelector('.localisation')
- const tempirateur=document.querySelector('.tempirateur')
- const searchville=document.querySelector('#searchville')
-  const actualiser=document.querySelector('.Actualiser')
- const  messageerr=document.querySelector('#messageerror')
- const  meteohedden=document.querySelector('#meteohedden')
- const  Précipitations=document.querySelector('.Précipitations')
-  const vent =document.querySelector('.vent')
-const cas=document.querySelector('#sun-run')
-const advic =document.querySelector('.advic')
 
-function setmeteo(){
-localStorage.setItem('ville', JSON.stringify(dataMeteo))
+// Météo
+const localisation = document.querySelector('.localisation');
+const tempirateur = document.querySelector('.tempirateur');
+const searchville = document.querySelector('#searchville');
+const actualiser = document.querySelector('.Actualiser');
+const messageerr = document.querySelector('#messageerror');
+const meteohedden = document.querySelector('#meteohedden');
+const Précipitations = document.querySelector('.Précipitations');
+const vent = document.querySelector('.vent');
+const cas = document.querySelector('#sun-run');
+const advic = document.querySelector('.advic');
 
+// LocalStorage
+function setmeteo(dataMeteo) {
+    localStorage.setItem('ville', JSON.stringify(dataMeteo));
 }
-function getmeteo(){
-  return  JSON.parse(localStorage.getItem('ville'))|| []
+
+function getmeteo() {
+    return JSON.parse(localStorage.getItem('ville')) || null;
 }
-   
-console.log(actualiser)
+
+// Afficher météo
+function afficherMeteo(dville) {
+    if (!dville) return;
+
+    tempirateur.textContent = dville.tempirateur;
+    Précipitations.textContent = dville.Précipitations;
+    vent.textContent = dville.vent;
+    localisation.textContent = dville.localisation;
+    advic.textContent = dville.advic;
+
+    if (dville.precipitation > 0) {
+        cas.classList.add('cloud-rain');
+    } else {
+        cas.classList.remove('cloud-rain');
+    }
+
+    meteohedden.classList.remove('hidden');
+}
+// Recherche météo
 function meteo() {
-    actualiser.addEventListener('click', async()=>{
+    actualiser.addEventListener('click', async () => {
         const ville = searchville.value.trim();
         if (ville === "") {
-             
-              meteohedden.classList.add('hidden')
-              messageerr.textContent='entre une ville'
+            meteohedden.classList.add('hidden');
+            messageerr.textContent = 'Entre une ville';
             return;
         }
         const dataVille = await rechercheville(ville);
-        
 
         if (!dataVille.results || dataVille.results.length === 0) {
-           
-            meteohedden.classList.add('hidden')
-             messageerr.textContent='Ville introuvable !'
+            meteohedden.classList.add('hidden');
+            messageerr.textContent = 'Ville introuvable !';
             return;
         }
-        
-         messageerr.textContent=''
-        meteohedden.classList.remove('hidden')
 
+        messageerr.textContent = '';
         const latitude = dataVille.results[0].latitude;
         const longitude = dataVille.results[0].longitude;
         const dataMeteo = await getMeteo(latitude, longitude);
-       console.log(dataMeteo)
-        tempirateur.textContent =
-            dataMeteo.current.temperature_2m + " °C";
-             Précipitations.textContent=
-             dataMeteo.current.precipitation + ' ' +"mm";
-             vent.textContent=dataMeteo.current.wind_speed_10m +" "+ "km/h";
-             localisation.textContent=ville +', Maroc'
-             if (dataMeteo.current.precipitation>0){
-                cas.classList.add('cloud-rain')
-             }
-             advic.textContent=getIrrigationAdvice(dataMeteo.current.temperature_2m + " °C",dataMeteo.current.precipitation)
-            cas.classList.remove('cloud-rain')
-
+        const dville = {
+            tempirateur: dataMeteo.current.temperature_2m + " °C",
+            Précipitations: dataMeteo.current.precipitation + " mm",
+            vent: dataMeteo.current.wind_speed_10m + " km/h",
+            localisation: ville + ', Maroc',
+            advic: getIrrigationAdvice(
+                dataMeteo.current.temperature_2m,
+                dataMeteo.current.precipitation
+            ),
+            precipitation: dataMeteo.current.precipitation
+        };
+        // Afficher et sauvegarder
+        afficherMeteo(dville);
+        setmeteo(dville);
     });
-     
-
 }
-
 meteo();
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+// Récupérer la dernière météo au chargement de la page
+const ancienneMeteo = getmeteo();
+if (ancienneMeteo) {
+    afficherMeteo(ancienneMeteo);
+}
