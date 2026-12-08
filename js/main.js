@@ -74,11 +74,11 @@ if (plants.length === 0) {
 }
  plants=getplante();
 async function aficherdata(plantes = plants) {
-
+let cat=null
  plantcontainer.innerHTML = "";
     plantes.forEach((plant) => {
         const card = document.createElement('div');
-        card.className = 'bg-white rounded-xl shadow p-4';
+        card.className = 'card bg-white rounded-xl shadow p-4';
         const img = document.createElement('img');
         img.src = plant.image;
         img.className = 'w-full h-48 object-cover rounded-lg';
@@ -90,10 +90,11 @@ async function aficherdata(plantes = plants) {
 
         const prix = document.createElement('p');
         prix.textContent = plant.price + ' DH';
-        prix.className = 'text-green-600 font-bold';
+        prix.className = 'text-green-600 font-bold prix';
 
         const category = document.createElement('p');
         category.textContent = plant.category;
+        category.classList.add('caty')
         const exposition = document.createElement('p');
         exposition.textContent = plant.exposition;
         const quantity = document.createElement('p');
@@ -113,18 +114,16 @@ async function aficherdata(plantes = plants) {
         modifier.textContent='modifier'
         modifier.className = 'bg-green-500 text-white px-3 py-2 rounded modifier ';
         modifier.dataset.id = plant.id
-        const add=document.createElement('button')
-        add.textContent='add'
-        add.className = 'bg-green-500 text-white px-3 py-2 rounded add ';
-        add.dataset.category = plant.category
         
-       div.append(supp,modifier,add)
+        
+       div.append(supp,modifier)
 
         card.append(img, nomplant, snomplant, prix, category, exposition, quantity, stock,div);
 
         plantcontainer.append(card);
     });
 }
+
 dashbord()
 aficherdata();
 
@@ -265,16 +264,7 @@ if(btnsuppreme){
  confirmerSuppression.dataset.id = btnsuppreme.dataset.id;
  console.log(modalSuppression.className);
 }
-if(btnadd){
-   console.log('sy hi')
-   const cat= btnadd.dataset.category
-   plants.forEach((plnt)=>{
-    if(plnt.category===cat){
-        card.classList.add('bg-red-400')
 
-    }
-   })
-}
 })
 modalSuppression.addEventListener('click', (e) => {
     if (e.target.closest('#annulerSuppression')) {
@@ -456,8 +446,29 @@ function meteo() {
 }
 
 meteo();
-// Récupérer la dernière météo au chargement de la page
+// Récupérer la dernière météo 
 const ancienneMeteo = getmeteo();
 if (ancienneMeteo) {
     afficherMeteo(ancienneMeteo);
 }
+// const max =document.querySelector('#max')
+// max.addEventListener('click',()=>{
+//     let max=0
+//     let cartmax=null;
+// const cards=document.querySelectorAll('.card')
+// cards.forEach((crd)=>{
+//     const prixe=crd.querySelector('.prix')
+//     const prixm= Number(prixe.textContent.replace('DH',''))
+//     if(prixm>=max){
+//         max=prixm
+//         cartmax=crd
+        
+//     }
+    
+// })
+// console.log(max)
+// if(cartmax)
+//     cartmax.classList.remove('bg-white')
+// cartmax.classList.add('bg-red-400')
+
+// })
