@@ -1,6 +1,7 @@
 import {getData} from "./api.js";
 import {getMeteo,rechercheville,getIrrigationAdvice} from "./meteo.js";
 let  plants=[]
+// ----------localStorage plants ----------------
 function setplante() {
     localStorage.setItem("plant", JSON.stringify(plants));
 }
@@ -8,20 +9,19 @@ function setplante() {
 function getplante() {
     return JSON.parse(localStorage.getItem("plant")) || [];
 }
+// -----------------evevtmodal----------------------
 const fermerModal=document.querySelector('#fermerModal')
 const modal=document.querySelector('#modal')
 const btnsovrir=document.querySelectorAll('.ovrirmodal')
 const annuler=document.querySelector('#annuler')
 const formPlante=document.querySelector('#formPlante')
 
-// evevtmodal
 btnsovrir.forEach((btns)=>{
 btns.addEventListener('click', (e)=>{
     modal.classList.remove('hidden')
 })
 })
 annuler.addEventListener('click',(e)=>{
-
          modal.classList.add('hidden')
          formPlante.reset()
          msgErrNom.textContent = "";
@@ -39,8 +39,8 @@ fermerModal.addEventListener('click',()=>{
     msgErrQuantité.textContent = "";
     msgErrPrix.textContent = "";
 
-
 })
+// -------------------KPIs selectore-------------------
 const plantcontainer = document.querySelector('#plantcontainer');
 const toutescatégories = document.querySelector('#toutescatégories');
 const totalstock = document.querySelector('.totalstock');
@@ -48,7 +48,7 @@ const totalprices = document.querySelector('#prices');
  const totalRef=document.querySelector('.references')
 console.log(totalstock)
 
-// KPIs
+//---------------------- dashbord--------------------
 function dashbord(){
 // totalprices
  const sum =plants.reduce((acc,plant) => acc + (plant.price * plant.quantity) , 0);
@@ -73,6 +73,7 @@ if (plants.length === 0) {
     setplante();
 }
  plants=getplante();
+// -------------------- afficher les plants-----------------
 async function aficherdata(plantes = plants) {
 let cat=null
  plantcontainer.innerHTML = "";
@@ -84,7 +85,7 @@ let cat=null
         img.className = 'w-full h-48 object-cover rounded-lg';
         const nomplant = document.createElement('h2');
         nomplant.textContent = plant.name;
-        nomplant.className = 'text-xl font-bold mt-3';
+        nomplant.className = 'text-xl font-bold mt-3 nom';
         const snomplant = document.createElement('p');
         snomplant.textContent = plant.scientificName;
 
@@ -98,11 +99,12 @@ let cat=null
         const exposition = document.createElement('p');
         exposition.textContent = plant.exposition;
         const quantity = document.createElement('p');
+        quantity.classList.add('quantity')
         quantity.textContent = 'Quantity : ' + plant.quantity;
         const stock = document.createElement('p');
         if (plant.quantity <= 5) {
             stock.textContent = 'Stock critique';
-            stock.className = 'text-orange-600 rounded ';
+            stock.className = 'text-orange-600 rounded stockcritiqu';
         } 
         const div=document.createElement('div')
         div.classList.add('flex','gap-10', 'mt-3','items-center','justify-center');
@@ -114,11 +116,10 @@ let cat=null
         modifier.textContent='modifier'
         modifier.className = 'bg-green-500 text-white px-3 py-2 rounded modifier ';
         modifier.dataset.id = plant.id
-        
-        
+    
        div.append(supp,modifier)
 
-        card.append(img, nomplant, snomplant, prix, category, exposition, quantity, stock,div);
+        card.append(img, nomplant, snomplant, prix, category, exposition, quantity, stock,div );
 
         plantcontainer.append(card);
     });
@@ -127,7 +128,7 @@ let cat=null
 dashbord()
 aficherdata();
 
-// form
+// ------------------------form---------------------------
 const inputNomcommun=document.querySelector('.Nomcommun')
 const inputnoms=document.querySelector('.noms')
 const inputcategory=document.querySelector('#cat')
@@ -139,9 +140,8 @@ const msgErrNom=document.querySelector('#msgErrNom')
 const msgErrNoms=document.querySelector('#msgErrNoms')
 const msgErrQuantité=document.querySelector('#msgErrQuantité')
 const msgErrPrix=document.querySelector('#msgErrPrix')
-
-
 let idModifier = null
+// -------------------validation----------------
  const regexnom = /^[a-zA-ZÀ-ÿ\s-]+$/;
  const regexprix=/^\d+([.,]\d{1,2})?$/
  const regexcuantité= /^[1-9][0-9]*$|^0$/
@@ -166,7 +166,15 @@ let idModifier = null
         valid=false;
     }
 
-    if (!regexprix.test(inputprice.value)) {
+    if (inputexpo.value==='') {
+        msgErrPrix.textContent = "Veuillez sélectionner une exposition";
+        valid=false;
+    }
+     if (inputcategory==='') {
+        msgErrPrix.textContent = "Veuillez sélectionner une catégorie";
+        valid=false;
+    }
+     if (!regexprix.test(inputprice.value)) {
         msgErrPrix.textContent = "Prix invalide";
         valid=false;
     }
@@ -228,6 +236,7 @@ formPlante.addEventListener('submit',(e)=>{
  formPlante.reset()
  idModifier = null;
 })
+// --------------------modifier-------------------
 function modifierPlant(plant) {
     inputNomcommun.value = plant.name;
     inputnoms.value = plant.scientificName;
@@ -238,13 +247,11 @@ function modifierPlant(plant) {
     inputimage.value = plant.image;
 }
 
-
-
+//------------------- modification et  supprision-----------------
 const modalSuppression= document.querySelector('#modalSuppression')
 const annulerSuppression= document.querySelector('#annulerSuppression')
 const confirmerSuppression= document.querySelector('#confirmerSuppression')
-
-// modification et  supprision 
+ 
 plantcontainer.addEventListener('click' , (e)=>{
 const btnmodider=e.target.closest('.modifier')
 const btnsuppreme=e.target.closest('.suppreme')
@@ -271,9 +278,7 @@ modalSuppression.addEventListener('click', (e) => {
         modalSuppression.classList.add('hidden');
     }
     if (e.target.closest('#confirmerSuppression')) {
-
         const id =confirmerSuppression.dataset.id;
-
         plants = plants.filter((plant) => plant.id !== id);
         setplante();
         aficherdata();
@@ -282,7 +287,7 @@ modalSuppression.addEventListener('click', (e) => {
         modalSuppression.classList.add('hidden');
     }
 });
-// tri recherch filtrage
+// ----------------------tri recherch filtrage------------------
 const inputsearch=document.querySelector('#nomsearch')
 const selectcat=document.querySelector('.cat')
 const selecttri=document.querySelector('.tri')
@@ -347,7 +352,7 @@ selectcat.addEventListener('change', filtrerTrierSearch);
 selecttri.addEventListener('change', filtrerTrierSearch);
 
 
-// Météo
+// ---------------------Météo-------------------------
 const localisation = document.querySelector('.localisation');
 const tempirateur = document.querySelector('.tempirateur');
 const searchville = document.querySelector('#searchville');
@@ -360,7 +365,7 @@ const cas = document.querySelector('#sun-run');
 const advic = document.querySelector('.advic');
 const loader = document.querySelector('#loader');
 
-// LocalStorage
+// -------LocalStorage--------
 function setmeteo(dataMeteo) {
     localStorage.setItem('ville', JSON.stringify(dataMeteo));
 }
@@ -369,7 +374,7 @@ function getmeteo() {
     return JSON.parse(localStorage.getItem('ville')) || null;
 }
 
-// Afficher météo
+//------- Afficher météo-------
 function afficherMeteo(dville) {
     if (!dville) return;
 
@@ -387,7 +392,7 @@ function afficherMeteo(dville) {
 
     meteohedden.classList.remove('hidden');
 }
-// Recherche météo
+//------- Recherche météo--------
 function meteo() {
     actualiser.addEventListener('click', async () => {
 
@@ -446,12 +451,12 @@ function meteo() {
 }
 
 meteo();
-// Récupérer la dernière météo 
+//------- Récupérer la dernière météo--------- 
 const ancienneMeteo = getmeteo();
 if (ancienneMeteo) {
     afficherMeteo(ancienneMeteo);
 }
-// const max =document.querySelector('#max')
+const max =document.querySelector('#max')
 // max.addEventListener('click',()=>{
 //     let max=0
 //     let cartmax=null;
@@ -472,3 +477,161 @@ if (ancienneMeteo) {
 // cartmax.classList.add('bg-red-400')
 
 // })
+// max.addEventListener('click', function(){
+//     let nomp
+//     let maxcarcter =0;
+//     let cartc=null; 
+// const cartes=document.querySelectorAll('.card')
+// cartes.forEach((carte)=>{
+// const nom=carte.querySelector('.nom')
+//  nomp=nom.textContent.length
+//  if(nomp > maxcarcter)
+//     maxcarcter=nomp
+//      cartc=carte
+     
+// })
+
+//  if(cartc)
+//     cartc.classList.remove('bg-white')
+// cartc.classList.add('bg-red-400')
+
+
+// })
+//  const cartes=document.querySelectorAll('.card')
+//  cartes.forEach((c)=>{
+//      c.addEventListener('click',()=>{
+        
+//        const cat= c.querySelector('.caty').textContent
+//        console.log(cat)
+
+//      })
+
+
+//  })
+
+// const complant=plants.map((p)=>({ ... p, 
+// isfv:false
+// })
+// )
+// console.log(complant)
+// plantcontainer.addEventListener('click',(e)=>{
+//     const btn=e.target.closest('.favori')
+//     if(btn){
+//     const id = btn.dataset.id
+//    complant.forEach((p)=>{
+//         if(p.id===id)
+//   p.isfv=true
+// btn.classList.add('bg-red-400')
+// })
+//     }
+// })
+//  let count=0
+// totalprices.addEventListener('click',function(){
+//     count++
+//     totalprices.textContent=(totalprices.textContent)
+// })
+const cardes= document.querySelectorAll('.card')
+//  console.log(cardes.length)
+// cardes.forEach((card)=>{
+//  const c=card.querySelector('.nom').textContent
+//  console.log(c)
+// })
+// cardes.forEach((card)=>{
+//      const c=card.querySelector('.quantity').textContent
+//      if(c<=5){
+//          const n=card.querySelector('.nom').textContent
+//          console.log(n)
+//      }
+// })
+//  const c =plants.filter((c)=>
+//     c.quantity<=5 ).map((p)=> p.name)
+// console.log(c)
+// const npmplant= plants.map((p)=>p.price)
+// console.log(npmplant)
+// cardes.forEach((c)=>{
+
+//    const plncr= c.querySelector('.stockcritiqu')
+//    if(plncr){
+//       c.className='bg-red-300'
+//    }
+// })
+//  const npmplant= plants.map((p)=>p.id)
+//  console.log(npmplant)
+// let cat= {}
+// plants.forEach((p)=>{
+//     if(cat[p.category]){
+//         cat[p.category]++
+
+//     }
+//     else{
+//          cat[p.category]=1
+//     }
+        
+// })
+// console.log(cat)
+// cardes.forEach((p)=>{
+//     const cat=p.querySelector('.caty').textContent
+//     if(cat==='Succulente')
+//         p.classList.add('hidden')
+
+// })
+// console.log(cardes)
+
+// plants.forEach((p)=>{
+//     if(p.price>50){
+// console.log(p)
+//     }
+// })
+// let cont=0
+// plants.forEach((p)=>{
+// if(p.quantity!==0){   
+//    cont+=p.quantity
+
+// }  
+// })
+// console.log(cont)
+// let prix
+// cardes.forEach((p)=>{
+//       const cat=p.querySelector('.caty').textContent
+//       if(cat==='Succulente'){
+//      prix = p.querySelector('prix').textContent
+//      Number(prix)
+//       prix= prix+10
+
+//       }
+// })
+// console.log(prix)
+   
+// plants.forEach((p)=>{
+//    if(p.category==='Succulente')
+//    p.price +=10
+   
+// })
+// let acc={}
+// plants.forEach((p)=>{
+//      if(acc[p.category]){
+//         acc[p.category]++
+        
+//      }
+//      else{
+//         acc[p.category]=1
+//      }
+
+
+// })
+// console.log(acc)
+// let acc={}
+// let array2 = ["Rose", "Cactus", "Lavande", "Tulipe", "Menthe"];
+// let array1 = ["Rose", "Tulipe","Cactus", "Menthe", "Cactus"];
+//  array1.forEach((e)=>{
+//     if(acc[e.includes(array2)]){
+//         acc[e.includes(array2)]++
+//     }
+//     else{
+//          acc[e.includes(array2)]=1
+//     }
+
+//  })
+let prix=[]
+prix=plants.sort((a,b)=> b.price-a.price)
+console.log (prix[0].name)
