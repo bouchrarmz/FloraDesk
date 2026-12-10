@@ -34,7 +34,7 @@ FloraDesk est une application web de gestion d'une pépinière. Elle permet de f
 - Open-Meteo API : informations météorologiques.
 - LocalStorage : sauvegarde locale des données.
 
-## 🌦️API utilisée
+## API utilisée
 
 Le projet utilise l'API publique Open-Meteo pour récupérer les informations météorologiques selon la ville recherchée.
 
@@ -44,7 +44,7 @@ Site officiel : https://open-meteo.com/
 
 
 
-## 🚀 Installation
+##  Installation
 
 1. Cloner le repository :
 
@@ -53,7 +53,7 @@ Site officiel : https://open-meteo.com/
 2. Ouvrir le projet dans Visual Studio Code.
 3. Lancer le fichier HTML avec Live Server.
 
-## 👩‍💻 Auteur
+##  Auteur
 
 **Bouchra Ramzi**
 
