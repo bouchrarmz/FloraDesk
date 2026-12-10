@@ -65,7 +65,7 @@ const totalReferences = plants.reduce((acc, plant) => {
 }, 0);
 totalRef.textContent=totalReferences
 }
- 
+ // ---------------git data-----------------------------------
  plants = getplante();
 if (plants.length === 0) {
     const data = await getData();
@@ -384,11 +384,6 @@ function afficherMeteo(dville) {
     localisation.textContent = dville.localisation;
     advic.textContent = dville.advic;
 
-    if (dville.precipitation > 0) {
-        cas.classList.add('cloud-rain');
-    } else {
-        cas.classList.remove('cloud-rain');
-    }
 
     meteohedden.classList.remove('hidden');
 }
@@ -451,7 +446,7 @@ function meteo() {
 }
 
 meteo();
-//------- Récupérer la dernière météo--------- 
+//------- dernière meteo--------- 
 const ancienneMeteo = getmeteo();
 if (ancienneMeteo) {
     afficherMeteo(ancienneMeteo);
@@ -624,14 +619,16 @@ const cardes= document.querySelectorAll('.card')
 // let array2 = ["Rose", "Cactus", "Lavande", "Tulipe", "Menthe"];
 // let array1 = ["Rose", "Tulipe","Cactus", "Menthe", "Cactus"];
 //  array1.forEach((e)=>{
-//     if(acc[e.includes(array2)]){
-//         acc[e.includes(array2)]++
+//     if(array2.includes(e)){
+//         if(acc)
+//         acc[e]++
 //     }
 //     else{
-//          acc[e.includes(array2)]=1
+//          acc[e]=1
 //     }
 
 //  })
-let prix=[]
-prix=plants.sort((a,b)=> b.price-a.price)
-console.log (prix[0].name)
+//  console.log(acc)
+// let prix=[]
+// prix=plants.sort((a,b)=> b.price-a.price)
+// console.log (prix[0].name)
